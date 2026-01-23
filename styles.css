@@ -546,3 +546,50 @@ strong{ color: var(--text); }
 /* Ícones com cores oficiais */
 .social__btn--ig i{ color:#E4405F; }
 .social__btn--fb i{ color:#1877F2; }
+
+/* =========================
+   FIX MOBILE: selo não tampa a marca
+   cole no FINAL do styles.css
+   ========================= */
+@media (max-width: 520px){
+
+  /* dá mais respiro no topo */
+  .topseal__inner{
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  /* marca sempre em cima, sem apertar */
+  .brandline{
+    flex-wrap: wrap;          /* permite quebrar linha */
+    row-gap: 8px;
+  }
+
+  /* logo + nome ficam numa “linha” */
+  .brandline__logo{
+    height: 30px;
+  }
+
+  .brandline__name{
+    display: inline !important;
+    font-size: 16px;
+    line-height: 1.15;
+    max-width: 100%;
+  }
+
+  /* selo vira a linha de baixo e não encosta */
+  .topseal__badge{
+    order: 3;                 /* joga pro final */
+    width: 100%;
+    margin-top: 2px;
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  /* envio fica por último (opcional) */
+  .topseal__mini{
+    order: 4;
+    font-size: 12px;
+  }
+}
