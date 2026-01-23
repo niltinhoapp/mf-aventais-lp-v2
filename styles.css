@@ -1,6 +1,6 @@
 /* ==========================================================
    MF Beauty Accessories — styles.css (FINAL LIMPO)
-   Tema claro premium + dobras alternadas + CTAs shine/pulse
+   Tema claro premium + dobras alternadas + CTAs consistentes
    (sem redundâncias / sem trechos duplicados)
    ========================================================== */
 
@@ -57,12 +57,13 @@ body{
 h1{
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.12;
-  margin: 0;
+  margin: 0 0 12px;
   letter-spacing: -.02em;
 }
 h2{
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.25;
   letter-spacing: -.02em;
 }
 p{
@@ -97,8 +98,9 @@ strong{ color: var(--text); }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
 }
 
 .brandline{
@@ -151,7 +153,7 @@ strong{ color: var(--text); }
   .topseal__inner{
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 10px;
     align-items: start;
   }
   .brandline__logo{ height: 30px; }
@@ -189,8 +191,11 @@ strong{ color: var(--text); }
    5) HERO
    ========================= */
 .hero{
-  padding: 54px 0 22px;
+  padding: 54px 0 28px;
   text-align: center;
+}
+.hero .chip{
+  margin-bottom: 12px;
 }
 .hero p{
   max-width: 680px;
@@ -219,7 +224,7 @@ strong{ color: var(--text); }
 /* =========================
    6) DOBRAS “SPLIT”
    ========================= */
-.split{ padding: 44px 0; }
+.split{ padding: 54px 0; }
 
 .split--alt{
   background: rgba(6,182,212,.06);
@@ -229,7 +234,7 @@ strong{ color: var(--text); }
 
 .split__grid{
   display: grid;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
 }
 
@@ -248,10 +253,11 @@ strong{ color: var(--text); }
   box-shadow: var(--shadow);
 }
 
-.split__text{ padding: 22px; }
+split__text{ padding: 26px; }
+.split__text h2{ margin-top: 8px; }
 
 .lead{
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
   line-height: 1.65;
 }
@@ -260,7 +266,7 @@ strong{ color: var(--text); }
 .check{
   list-style: none;
   padding: 0;
-  margin: 14px 0 18px;
+  margin: 16px 0 20px;
   display: grid;
   gap: 10px;
 }
@@ -310,7 +316,7 @@ strong{ color: var(--text); }
 .miniInfo i{ color: var(--c-cyan); }
 
 .steps{
-  margin: 12px 0 18px;
+  margin: 14px 0 20px;
   padding-left: 18px;
   color: var(--text);
   display: grid;
@@ -387,6 +393,23 @@ strong{ color: var(--text); }
   transition: transform .15s ease, filter .15s ease;
   will-change: transform, filter;
 }
+.btn::before{
+  content:"";
+  position: absolute;
+  inset: -120% -80%;
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(255,255,255,.55) 50%,
+    transparent 65%
+  );
+  animation: btnShine 2.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  opacity: .7;
+}
+
 
 .btn:hover{
   transform: translateY(-3px) scale(1.03);
@@ -405,45 +428,6 @@ strong{ color: var(--text); }
 .btn--hot{
   background: linear-gradient(90deg, var(--c-hot1), var(--c-hot2), var(--c-hot3));
 }
-/* “neutro premium” (bom pra “Ver modelos”) */
-.btn--soft{
-  background: linear-gradient(90deg, #64748b, #334155);
-}
-
-/* glow */
-.btn--glow{
-  box-shadow:
-    0 18px 42px rgba(59,130,246,.22),
-    0 10px 30px rgba(6,182,212,.18);
-}
-.btn--wa.btn--glow{
-  box-shadow:
-    0 18px 42px rgba(34,197,94,.24),
-    0 10px 30px rgba(6,182,212,.16);
-}
-.btn--hot.btn--glow{
-  box-shadow:
-    0 18px 42px rgba(249,115,22,.22),
-    0 10px 30px rgba(250,204,21,.16);
-}
-
-/* shine */
-.btn--shine::before{
-  content:"";
-  position: absolute;
-  inset: -120% -80%;
-  background: linear-gradient(
-    120deg,
-    transparent 35%,
-    rgba(255,255,255,.72) 50%,
-    transparent 65%
-  );
-  animation: btnShine 2.3s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
-  mix-blend-mode: screen;
-  opacity: .85;
-}
 @keyframes btnShine{
   0%   { transform: translateX(-55%); opacity: 0; }
   20%  { opacity: 1; }
@@ -451,20 +435,14 @@ strong{ color: var(--text); }
   100% { transform: translateX(70%); opacity: 0; }
 }
 
-/* pulse */
-.btn--pulse{
-  animation: btnPulse 1.8s ease-in-out infinite;
-}
-@keyframes btnPulse{
-  0%, 100% { transform: translateY(0) scale(1); }
-  50%      { transform: translateY(-2px) scale(1.02); }
-}
+
 
 .btn *{ position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce){
   .btn--pulse{ animation: none; }
   .btn--shine::before{ animation: none; }
+  .btn::before{ animation: none; }
   .btn:hover{ transform: none; }
 }
 
@@ -547,62 +525,31 @@ strong{ color: var(--text); }
 .social__btn--ig i{ color:#E4405F; }
 .social__btn--fb i{ color:#1877F2; }
 
-/* =========================
-   FIX MOBILE: selo não tampa a marca
-   cole no FINAL do styles.css
-   ========================= */
-@media (max-width: 520px){
 
-  /* dá mais respiro no topo */
-  .topseal__inner{
-    gap: 10px;
-    padding: 12px 0;
-  }
-
-  /* marca sempre em cima, sem apertar */
   .brandline{
-    flex-wrap: wrap;          /* permite quebrar linha */
+    flex-wrap: wrap;          
     row-gap: 8px;
   }
 
-  /* logo + nome ficam numa “linha” */
-  .brandline__logo{
-    height: 30px;
-  }
+   .topseal__badge{
+    order: 3;
+    width: 100%;
+    margin-top: 2px;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.1;
+    border-radius: 14px;
 
   .brandline__name{
-    display: inline !important;
+    display: inline !;
     font-size: 16px;
     line-height: 1.15;
     max-width: 100%;
   }
 
-  /* selo vira a linha de baixo e não encosta */
-  .topseal__badge{
-    order: 3;                 /* joga pro final */
-    width: 100%;
-    margin-top: 2px;
-    padding: 8px 10px;
-    font-size: 12px;
-    border-radius: 14px;
-  }
-
-  /* envio fica por último (opcional) */
+ 
   .topseal__mini{
     order: 4;
     font-size: 12px;
-  }
-}
-@media (max-width: 520px){
-  /* selo mais “compacto” */
-  .topseal__badge{
-    font-size: 11px;
-    padding: 7px 10px;
-    line-height: 1.1;
-  }
-
-  /* marca ganha mais espaço (não corta fácil) */
-  .brandline__name{
-    max-width: 100%;
   }
 }
