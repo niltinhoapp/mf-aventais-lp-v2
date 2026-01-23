@@ -1,11 +1,12 @@
 /* ==========================================================
-   MF Beauty Accessories — styles.css (LIMPO + COMENTADO)
-   Tema claro premium + seções alternadas + CTAs com brilho/pulse
+   MF Beauty Accessories — styles.css (FINAL LIMPO)
+   Tema claro premium + dobras alternadas + CTAs shine/pulse
+   (sem redundâncias / sem trechos duplicados)
    ========================================================== */
 
-/* --------------------------
+/* =========================
    1) VARIÁVEIS DO TEMA
-   -------------------------- */
+   ========================= */
 :root{
   --bg: #f6fbff;
   --text: #0f172a;
@@ -16,23 +17,26 @@
   --stroke: rgba(15,23,42,.10);
   --shadow: 0 14px 40px rgba(2, 8, 23, .10);
 
-  /* Paleta “premium clean” */
-  --c-cyan: #06b6d4;
-  --c-blue: #3b82f6;
+  /* Paleta premium clean */
+  --c-cyan:   #06b6d4;
+  --c-blue:   #3b82f6;
+
   --c-green1: #16a34a;
   --c-green2: #22c55e;
 
-  /* Comprar (destaque forte, porém elegante) */
-  --c-hot1: #fb7185;
-  --c-hot2: #f97316;
-  --c-hot3: #facc15;
+  /* Destaque comprar */
+  --c-hot1:   #fb7185;
+  --c-hot2:   #f97316;
+  --c-hot3:   #facc15;
+
+  /* Texto do destaque */
+  --high-text: #06324b;
 }
 
-/* --------------------------
-   2) RESET BÁSICO
-   -------------------------- */
+/* =========================
+   2) RESET + BASE
+   ========================= */
 *{ box-sizing: border-box; }
-
 html, body{ height: 100%; }
 
 body{
@@ -44,7 +48,6 @@ body{
   text-rendering: optimizeLegibility;
 }
 
-/* Container padrão */
 .container{
   width: min(1100px, 92%);
   margin: 0 auto;
@@ -68,6 +71,7 @@ p{
   color: var(--muted);
 }
 strong{ color: var(--text); }
+.muted{ color: var(--muted); }
 
 /* Texto com gradiente */
 .accent{
@@ -77,9 +81,9 @@ strong{ color: var(--text); }
   color: transparent;
 }
 
-/* --------------------------
+/* =========================
    3) TOPO (SELO + LOGO)
-   -------------------------- */
+   ========================= */
 .topseal{
   position: sticky;
   top: 0;
@@ -97,20 +101,19 @@ strong{ color: var(--text); }
   padding: 10px 0;
 }
 
-/* Logo + nome */
 .brandline{
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
-  flex-wrap: wrap;
 }
 
 .brandline__logo{
-  height: 22px;      /* pequena no topo */
+  height: 22px;
   width: auto;
   display: block;
   border-radius: 999px;
+  flex: 0 0 auto;
 }
 
 .brandline__name{
@@ -118,10 +121,10 @@ strong{ color: var(--text); }
   letter-spacing: -.02em;
   font-size: 14px;
   white-space: nowrap;
-  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Selo “Premium” */
 .topseal__badge{
   display: inline-flex;
   align-items: center;
@@ -143,15 +146,32 @@ strong{ color: var(--text); }
   color: var(--muted);
 }
 
-/* Responsivo topo */
+/* Mobile: marca mais forte + selo vira faixa */
 @media (max-width: 520px){
-  .brandline__logo{ height: 18px; }
-  .brandline__name{ display: none; } /* pra não apertar */
+  .topseal__inner{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .brandline__logo{ height: 30px; }
+  .brandline__name{ font-size: 16px; }
+
+  .topseal__badge{
+    width: 100%;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+  .topseal__mini{
+    font-size: 12px;
+    opacity: .92;
+  }
 }
 
-/* --------------------------
-   4) CHIP (pílula)
-   -------------------------- */
+/* =========================
+   4) CHIP
+   ========================= */
 .chip{
   display: inline-flex;
   align-items: center;
@@ -165,9 +185,9 @@ strong{ color: var(--text); }
   font-size: 13px;
 }
 
-/* --------------------------
+/* =========================
    5) HERO
-   -------------------------- */
+   ========================= */
 .hero{
   padding: 54px 0 22px;
   text-align: center;
@@ -177,12 +197,29 @@ strong{ color: var(--text); }
   margin: 14px auto 0;
 }
 
-/* --------------------------
-   6) SEÇÕES “SPLIT” (dobras alternadas)
-   -------------------------- */
-.split{
-  padding: 44px 0;
+/* Destaque do Hero (linha final separada) */
+.hero__high{
+  display: inline-block;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--high-text);
+  background: linear-gradient(
+    90deg,
+    rgba(6,182,212,.18),
+    rgba(59,130,246,.16),
+    rgba(34,197,94,.16)
+  );
+  border: 1px solid rgba(6,182,212,.28);
 }
+
+/* =========================
+   6) DOBRAS “SPLIT”
+   ========================= */
+.split{ padding: 44px 0; }
 
 .split--alt{
   background: rgba(6,182,212,.06);
@@ -219,7 +256,7 @@ strong{ color: var(--text); }
   line-height: 1.65;
 }
 
-/* Lista com checks */
+/* checks */
 .check{
   list-style: none;
   padding: 0;
@@ -238,7 +275,7 @@ strong{ color: var(--text); }
   color: var(--c-green2);
 }
 
-/* Imagens das dobras */
+/* imagens */
 .split__media{
   padding: 12px;
   overflow: hidden;
@@ -255,15 +292,11 @@ strong{ color: var(--text); }
   color: var(--muted);
 }
 
-/* Card lateral (mini) */
+/* mini card */
 .split__media--card{ padding: 0; }
-
 .miniCard{ padding: 22px; }
 .miniCard h3{ margin: 0 0 6px; }
 
-.muted{ color: var(--muted); }
-
-/* Linhas informativas */
 .miniInfo{
   margin-top: 10px;
   display: flex;
@@ -276,7 +309,6 @@ strong{ color: var(--text); }
 }
 .miniInfo i{ color: var(--c-cyan); }
 
-/* Lista numerada (Como funciona) */
 .steps{
   margin: 12px 0 18px;
   padding-left: 18px;
@@ -285,9 +317,7 @@ strong{ color: var(--text); }
   gap: 10px;
 }
 
-/* --------------------------
-   7) PROVA SOCIAL (lite)
-   -------------------------- */
+/* prova social */
 .statsLite{
   margin-top: 14px;
   display: grid;
@@ -300,21 +330,22 @@ strong{ color: var(--text); }
   background: rgba(15,23,42,.03);
   border: 1px solid var(--stroke);
 }
-.statLite strong{
-  display: block;
-  font-size: 18px;
-}
-.statLite span{
-  color: var(--muted);
-  font-size: 13px;
-}
+.statLite strong{ display: block; font-size: 18px; }
+.statLite span{ color: var(--muted); font-size: 13px; }
+
 @media (max-width: 760px){
   .statsLite{ grid-template-columns: 1fr; }
 }
 
-/* --------------------------
-   8) CTA FINAL
-   -------------------------- */
+/* CTA dentro do card: respiro + centralizado */
+.split__text .btn{
+  margin: 18px auto 0;
+  display: inline-flex;
+}
+
+/* =========================
+   7) CTA FINAL
+   ========================= */
 .cta{
   padding: 54px 0 70px;
   text-align: center;
@@ -324,14 +355,12 @@ strong{ color: var(--text); }
   margin: 10px auto 0;
 }
 
-/* --------------------------
-   9) BOTÕES (premium + impacto)
-   - Base: ciano -> azul
-   - WhatsApp: verde -> ciano
-   - Comprar: coral -> laranja -> dourado
-   - Shine: luz passando
-   - Pulse: pulsar
-   -------------------------- */
+/* =========================
+   8) BOTÕES (cores variadas)
+   - Base: Azul premium
+   - WhatsApp: Verde premium
+   - Comprar: Hot premium
+   ========================= */
 .btn{
   position: relative;
   overflow: hidden;
@@ -364,21 +393,24 @@ strong{ color: var(--text); }
   filter: brightness(1.06) saturate(1.06);
 }
 .btn:active{ transform: translateY(0); }
-
 .btn:focus-visible{
   outline: 3px solid rgba(6,182,212,.45);
   outline-offset: 3px;
 }
 
-/* Variações de cor */
+/* variações (pra não ficar repetitivo) */
 .btn--wa{
   background: linear-gradient(90deg, var(--c-green1), var(--c-green2), var(--c-cyan));
 }
 .btn--hot{
   background: linear-gradient(90deg, var(--c-hot1), var(--c-hot2), var(--c-hot3));
 }
+/* “neutro premium” (bom pra “Ver modelos”) */
+.btn--soft{
+  background: linear-gradient(90deg, #64748b, #334155);
+}
 
-/* Glow (extra destaque) */
+/* glow */
 .btn--glow{
   box-shadow:
     0 18px 42px rgba(59,130,246,.22),
@@ -395,7 +427,7 @@ strong{ color: var(--text); }
     0 10px 30px rgba(250,204,21,.16);
 }
 
-/* Shine (luz passando) */
+/* shine */
 .btn--shine::before{
   content:"";
   position: absolute;
@@ -419,7 +451,7 @@ strong{ color: var(--text); }
   100% { transform: translateX(70%); opacity: 0; }
 }
 
-/* Pulse (pulsar) */
+/* pulse */
 .btn--pulse{
   animation: btnPulse 1.8s ease-in-out infinite;
 }
@@ -428,19 +460,17 @@ strong{ color: var(--text); }
   50%      { transform: translateY(-2px) scale(1.02); }
 }
 
-/* Garante texto acima do brilho */
 .btn *{ position: relative; z-index: 1; }
 
-/* Respeita pessoas com redução de movimento */
 @media (prefers-reduced-motion: reduce){
   .btn--pulse{ animation: none; }
   .btn--shine::before{ animation: none; }
   .btn:hover{ transform: none; }
 }
 
-/* --------------------------
-   10) WHATSAPP FLUTUANTE
-   -------------------------- */
+/* =========================
+   9) WHATSAPP FLUTUANTE
+   ========================= */
 .wa-float{
   position: fixed;
   right: 16px;
@@ -459,7 +489,6 @@ strong{ color: var(--text); }
   box-shadow: 0 14px 30px rgba(37,211,102,.22);
   transition: transform .15s ease, filter .15s ease;
 }
-
 .wa-float:hover{ filter: brightness(1.03); transform: translateY(-1px); }
 .wa-float:active{ transform: translateY(0); }
 
@@ -472,9 +501,9 @@ strong{ color: var(--text); }
   }
 }
 
-/* --------------------------
-   11) FOOTER
-   -------------------------- */
+/* =========================
+   10) FOOTER (CENTRALIZADO)
+   ========================= */
 .footer{
   background: rgba(255,255,255,.65);
   border-top: 1px solid var(--stroke);
@@ -483,15 +512,20 @@ strong{ color: var(--text); }
 
 .footer__inner{
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;   /* centraliza */
+  justify-content: center;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  text-align: center;
+  gap: 12px;
 }
 
 .social{
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 16px;
+  width: 100%;
+  flex-wrap: wrap;
 }
 
 .social__btn{
@@ -501,22 +535,14 @@ strong{ color: var(--text); }
   color: var(--text);
   text-decoration: none;
   font-weight: 700;
-  opacity: .9;
-  transition: opacity .2s ease, color .2s ease;
+  opacity: .92;
+  transition: transform .2s ease, opacity .2s ease;
 }
-.social__btn:hover{
-  opacity: 1;
-  color: var(--c-cyan);
-}
-/* redes sociais com cores oficiais */
-.social__btn--ig i{ color:#E4405F; }  /* Instagram */
-.social__btn--fb i{ color:#1877F2; }  /* Facebook */
-
-/* hover mantém a cor real e dá um “lift” */
 .social__btn:hover{
   opacity: 1;
   transform: translateY(-1px);
 }
-.social__btn{
-  transition: opacity .2s ease, transform .2s ease;
-}
+
+/* Ícones com cores oficiais */
+.social__btn--ig i{ color:#E4405F; }
+.social__btn--fb i{ color:#1877F2; }
