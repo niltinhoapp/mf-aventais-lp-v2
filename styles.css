@@ -593,3 +593,16 @@ strong{ color: var(--text); }
     font-size: 12px;
   }
 }
+@media (max-width: 520px){
+  /* selo mais “compacto” */
+  .topseal__badge{
+    font-size: 11px;
+    padding: 7px 10px;
+    line-height: 1.1;
+  }
+
+  /* marca ganha mais espaço (não corta fácil) */
+  .brandline__name{
+    max-width: 100%;
+  }
+}
