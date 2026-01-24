@@ -1,35 +1,35 @@
 /* ==========================================================
-   MF Beauty Accessories — styles.css (FINAL LIMPO)
-   Tema claro premium + dobras alternadas + CTAs consistentes
-   (sem redundâncias / sem trechos duplicados)
+   MF Beauty Accessories — styles.css (CLEAN / SEM DUPLICAÇÃO)
+   LP mais sólida (cards discretos) + botões centralizados
+   100% funcional no desktop e no mobile
    ========================================================== */
 
 /* =========================
    1) VARIÁVEIS DO TEMA
    ========================= */
 :root{
-  --bg: #f6fbff;
+  --bg: #f6fbffae;
   --text: #0f172a;
   --muted: #5b6b82;
 
   --radius: 18px;
-  --card: #ffffff;
-  --stroke: rgba(15,23,42,.10);
-  --shadow: 0 14px 40px rgba(2, 8, 23, .10);
 
-  /* Paleta premium clean */
+  /* “Card” discreto (quase igual ao fundo) */
+  --panel: rgba(255,255,255,.35);
+  --stroke: rgba(15,23,42,.08);
+  --shadow-soft: 0 10px 28px rgba(2, 8, 23, .06);
+
+  /* Paleta */
   --c-cyan:   #06b6d4;
   --c-blue:   #3b82f6;
 
   --c-green1: #16a34a;
   --c-green2: #22c55e;
 
-  /* Destaque comprar */
   --c-hot1:   #fb7185;
   --c-hot2:   #f97316;
   --c-hot3:   #facc15;
 
-  /* Texto do destaque */
   --high-text: #06324b;
 }
 
@@ -66,6 +66,11 @@ h2{
   line-height: 1.25;
   letter-spacing: -.02em;
 }
+h3{
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: -.01em;
+}
 p{
   margin: 12px 0 0;
   line-height: 1.65;
@@ -80,6 +85,17 @@ strong{ color: var(--text); }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Acessibilidade */
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
 }
 
 /* =========================
@@ -148,7 +164,6 @@ strong{ color: var(--text); }
   color: var(--muted);
 }
 
-/* Mobile: marca mais forte + selo vira faixa */
 @media (max-width: 520px){
   .topseal__inner{
     display: grid;
@@ -156,15 +171,28 @@ strong{ color: var(--text); }
     gap: 10px;
     align-items: start;
   }
+
+  .brandline{
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
   .brandline__logo{ height: 30px; }
-  .brandline__name{ font-size: 16px; }
+  .brandline__name{
+    font-size: 16px;
+    line-height: 1.15;
+    max-width: 100%;
+  }
 
   .topseal__badge{
     width: 100%;
     justify-content: center;
     border-radius: 14px;
     font-size: 12px;
+    padding: 7px 10px;
+    line-height: 1.1;
   }
+
   .topseal__mini{
     font-size: 12px;
     opacity: .92;
@@ -194,15 +222,15 @@ strong{ color: var(--text); }
   padding: 54px 0 28px;
   text-align: center;
 }
-.hero .chip{
-  margin-bottom: 12px;
-}
+
+.hero .chip{ margin-bottom: 12px; }
+
 .hero p{
   max-width: 680px;
   margin: 14px auto 0;
 }
 
-/* Destaque do Hero (linha final separada) */
+/* Destaque do Hero */
 .hero__high{
   display: inline-block;
   margin: 14px auto 0;
@@ -218,7 +246,7 @@ strong{ color: var(--text); }
     rgba(59,130,246,.16),
     rgba(34,197,94,.16)
   );
-  border: 1px solid rgba(6,182,212,.28);
+  border: 1px solid rgba(6,182,212,.22);
 }
 
 /* =========================
@@ -226,8 +254,9 @@ strong{ color: var(--text); }
    ========================= */
 .split{ padding: 54px 0; }
 
+/* alternada bem suave (LP sólida) */
 .split--alt{
-  background: rgba(6,182,212,.06);
+  background: rgba(15,23,42,.02);
   border-top: 1px solid var(--stroke);
   border-bottom: 1px solid var(--stroke);
 }
@@ -245,15 +274,20 @@ strong{ color: var(--text); }
   }
 }
 
+/* “Cards” discretos: existem, mas não destacam */
 .split__text,
 .split__media{
-  background: var(--card);
+  background: var(--panel);
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: none; /* LP mais sólida */
 }
 
-split__text{ padding: 26px; }
+/* Conteúdo */
+.split__text{
+  padding: 26px;
+  text-align: center; /* CTA central */
+}
 .split__text h2{ margin-top: 8px; }
 
 .lead{
@@ -266,9 +300,11 @@ split__text{ padding: 26px; }
 .check{
   list-style: none;
   padding: 0;
-  margin: 16px 0 20px;
+  margin: 16px auto 20px;
   display: grid;
   gap: 10px;
+  text-align: left;        /* leitura melhor */
+  max-width: 560px;        /* mantém “premium” */
 }
 .check li{
   display: flex;
@@ -281,7 +317,7 @@ split__text{ padding: 26px; }
   color: var(--c-green2);
 }
 
-/* imagens */
+/* media */
 .split__media{
   padding: 12px;
   overflow: hidden;
@@ -298,11 +334,9 @@ split__text{ padding: 26px; }
   color: var(--muted);
 }
 
-/* mini card */
+/* mini card dentro da media */
 .split__media--card{ padding: 0; }
-.miniCard{ padding: 22px; }
-.miniCard h3{ margin: 0 0 6px; }
-
+.miniCard{ padding: 22px; text-align: left; }
 .miniInfo{
   margin-top: 10px;
   display: flex;
@@ -316,11 +350,13 @@ split__text{ padding: 26px; }
 .miniInfo i{ color: var(--c-cyan); }
 
 .steps{
-  margin: 14px 0 20px;
+  margin: 14px auto 20px;
   padding-left: 18px;
   color: var(--text);
   display: grid;
   gap: 10px;
+  text-align: left;
+  max-width: 560px;
 }
 
 /* prova social */
@@ -335,18 +371,13 @@ split__text{ padding: 26px; }
   border-radius: 16px;
   background: rgba(15,23,42,.03);
   border: 1px solid var(--stroke);
+  text-align: left;
 }
 .statLite strong{ display: block; font-size: 18px; }
 .statLite span{ color: var(--muted); font-size: 13px; }
 
 @media (max-width: 760px){
   .statsLite{ grid-template-columns: 1fr; }
-}
-
-/* CTA dentro do card: respiro + centralizado */
-.split__text .btn{
-  margin: 18px auto 0;
-  display: inline-flex;
 }
 
 /* =========================
@@ -362,10 +393,8 @@ split__text{ padding: 26px; }
 }
 
 /* =========================
-   8) BOTÕES (cores variadas)
-   - Base: Azul premium
-   - WhatsApp: Verde premium
-   - Comprar: Hot premium
+   8) BOTÕES
+   - centralizados e mobile 100%
    ========================= */
 .btn{
   position: relative;
@@ -385,7 +414,7 @@ split__text{ padding: 26px; }
   text-decoration: none;
 
   background: linear-gradient(90deg, var(--c-cyan), var(--c-blue));
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 
   cursor: pointer;
   border: 0;
@@ -393,6 +422,8 @@ split__text{ padding: 26px; }
   transition: transform .15s ease, filter .15s ease;
   will-change: transform, filter;
 }
+
+/* brilho suave */
 .btn::before{
   content:"";
   position: absolute;
@@ -409,7 +440,7 @@ split__text{ padding: 26px; }
   mix-blend-mode: screen;
   opacity: .7;
 }
-
+.btn *{ position: relative; z-index: 1; }
 
 .btn:hover{
   transform: translateY(-3px) scale(1.03);
@@ -421,13 +452,14 @@ split__text{ padding: 26px; }
   outline-offset: 3px;
 }
 
-/* variações (pra não ficar repetitivo) */
+/* variações */
 .btn--wa{
   background: linear-gradient(90deg, var(--c-green1), var(--c-green2), var(--c-cyan));
 }
 .btn--hot{
   background: linear-gradient(90deg, var(--c-hot1), var(--c-hot2), var(--c-hot3));
 }
+
 @keyframes btnShine{
   0%   { transform: translateX(-55%); opacity: 0; }
   20%  { opacity: 1; }
@@ -435,19 +467,46 @@ split__text{ padding: 26px; }
   100% { transform: translateX(70%); opacity: 0; }
 }
 
+/* Botões centralizados dentro dos blocos */
+.hero .btn,
+.split__text .btn,
+.cta .btn{
+  margin: 18px auto 0;
+}
 
+/* Espaço quando houver 2 botões seguidos */
+.hero .btn + .btn,
+.split__text .btn + .btn,
+.cta .btn + .btn{
+  margin-top: 12px;
+}
 
-.btn *{ position: relative; z-index: 1; }
+/* Mobile: botão ocupa largura (fica “profissional”) */
+@media (max-width: 520px){
+  .hero{ padding: 44px 0 24px; }
+  .split{ padding: 44px 0; }
+
+  .split__text{ padding: 20px; }
+  .btn{
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+  }
+  .chip,
+  .hero__high{
+    width: 100%;
+    max-width: 520px;
+    justify-content: center;
+  }
+}
 
 @media (prefers-reduced-motion: reduce){
-  .btn--pulse{ animation: none; }
-  .btn--shine::before{ animation: none; }
   .btn::before{ animation: none; }
   .btn:hover{ transform: none; }
 }
 
 /* =========================
-   9) WHATSAPP FLUTUANTE
+   9) WHATSAPP FLUTUANTE (SÓ ÍCONE + PULSANTE)
    ========================= */
 .wa-float{
   position: fixed;
@@ -455,32 +514,44 @@ split__text{ padding: 26px; }
   bottom: 16px;
   z-index: 999;
 
-  background: #25d366;
-  color: #06210f;
-
-  padding: 14px 18px;
+  width: 56px;
+  height: 56px;
   border-radius: 999px;
 
-  font-weight: 900;
-  text-decoration: none;
+  background: #0fca54;
+  color: #06210f;
 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
   box-shadow: 0 14px 30px rgba(37,211,102,.22);
-  transition: transform .15s ease, filter .15s ease;
+
+  animation: waPulse 1.4s ease-in-out infinite;
+  transform-origin: center;
+  transition: filter .15s ease;
 }
-.wa-float:hover{ filter: brightness(1.03); transform: translateY(-1px); }
-.wa-float:active{ transform: translateY(0); }
+.wa-float:hover{ filter: brightness(1.06); }
+.wa-float i{ font-size: 26px; }
 
 @media (max-width: 520px){
   .wa-float{
     right: 12px;
     bottom: 12px;
-    padding: 12px 14px;
-    font-size: 14px;
+    width: 52px;
+    height: 52px;
   }
 }
 
+@keyframes waPulse{
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+  70%  { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
 /* =========================
-   10) FOOTER (CENTRALIZADO)
+   10) FOOTER
    ========================= */
 .footer{
   background: rgba(255,255,255,.65);
@@ -490,7 +561,7 @@ split__text{ padding: 26px; }
 
 .footer__inner{
   display: flex;
-  flex-direction: column;   /* centraliza */
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -524,32 +595,3 @@ split__text{ padding: 26px; }
 /* Ícones com cores oficiais */
 .social__btn--ig i{ color:#E4405F; }
 .social__btn--fb i{ color:#1877F2; }
-
-
-  .brandline{
-    flex-wrap: wrap;          
-    row-gap: 8px;
-  }
-
-   .topseal__badge{
-    order: 3;
-    width: 100%;
-    margin-top: 2px;
-    padding: 7px 10px;
-    font-size: 11px;
-    line-height: 1.1;
-    border-radius: 14px;
-
-  .brandline__name{
-    display: inline !;
-    font-size: 16px;
-    line-height: 1.15;
-    max-width: 100%;
-  }
-
- 
-  .topseal__mini{
-    order: 4;
-    font-size: 12px;
-  }
-}
