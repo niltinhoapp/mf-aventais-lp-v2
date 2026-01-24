@@ -309,6 +309,30 @@ strong{ color: var(--text); }
   color: var(--muted);
   line-height: 1.65;
 }
+.carousel{
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: calc(var(--radius) - 8px);
+}
+.carousel::-webkit-scrollbar{ display: none; }
+
+.carousel__item{
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+.carousel__item img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(var(--radius) - 8px);
+}
+
 
 /* checks */
 .check{

@@ -86,6 +86,50 @@ function bindVideoModal() {
     if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 }
+// =====================
+// CARROSSEL (SWIPE + AUTO 3s)
+// =====================
+// =====================
+// CARROSSEL (PING-PONG: 1,2,3,2,1...)
+// =====================
+function bindCarousels() {
+  document.querySelectorAll(".carousel").forEach((carousel) => {
+    const items = Array.from(carousel.querySelectorAll(".carousel__item"));
+    if (items.length < 2) return;
+
+    let index = 0;
+    let dir = 1; // 1 = indo pra frente, -1 = voltando
+
+    const go = (i) => {
+      items[i].scrollIntoView({
+        behavior: "smooth",
+        inline: "start",
+        block: "nearest",
+      });
+    };
+
+    const tick = () => {
+      // se chegou no fim, inverte direção
+      if (index === items.length - 1) dir = -1;
+      // se chegou no começo, inverte direção
+      if (index === 0) dir = 1;
+
+      index += dir;
+      go(index);
+    };
+
+    let timer = setInterval(tick, 3000);
+
+    // Pausa ao interagir (pra não brigar com swipe)
+    const pause = () => clearInterval(timer);
+
+    carousel.addEventListener("pointerdown", pause, { passive: true });
+    carousel.addEventListener("touchstart", pause, { passive: true });
+    carousel.addEventListener("wheel", pause, { passive: true });
+  });
+}
+
+
 
 // =====================
 // INIT
@@ -93,4 +137,5 @@ function bindVideoModal() {
 document.addEventListener("DOMContentLoaded", () => {
   bindWhatsApp();
   bindVideoModal();
+   bindCarousels(); 
 });
