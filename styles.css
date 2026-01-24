@@ -222,6 +222,20 @@ strong{ color: var(--text); }
   padding: 54px 0 28px;
   text-align: center;
 }
+.hero__media{
+  margin: 18px auto 8px;
+  max-width: 520px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(15,23,42,.08);
+  background: rgba(255,255,255,.35);
+}
+.hero__media img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 
 .hero .chip{ margin-bottom: 12px; }
 
