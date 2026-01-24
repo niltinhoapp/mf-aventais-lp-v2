@@ -1,7 +1,7 @@
 // =====================
 // CONFIGURAÇÃO WHATSAPP
 // =====================
-const PHONE = "5517981167666";
+const PHONE = "5514996807881";
 const BASE_MESSAGE =
   "Olá! Quero fazer um orçamento de aventais impermeáveis personalizados (atacado/varejo).";
 
