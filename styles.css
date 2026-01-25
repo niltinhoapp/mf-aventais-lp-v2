@@ -1,7 +1,6 @@
 /* ==========================================================
    MF Beauty Accessories — styles.css (CLEAN / SEM DUPLICAÇÃO)
-   LP mais sólida (cards discretos) + botões centralizados
-   100% funcional no desktop e no mobile
+   FIX: fontes no mobile + carrossel sem puxar scroll vertical
    ========================================================== */
 
 /* =========================
@@ -39,6 +38,14 @@
 *{ box-sizing: border-box; }
 html, body{ height: 100%; }
 
+/* FIX: evita encolher fonte e evita scroll lateral */
+html{
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
 body{
   margin: 0;
   font-family: Inter, Arial, sans-serif;
@@ -46,6 +53,17 @@ body{
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* mídia nunca estoura */
+img, video, iframe{
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 .container{
@@ -55,29 +73,35 @@ body{
 
 /* Tipografia */
 h1{
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(1.8rem, 1.25rem + 2.6vw, 2.75rem);
   line-height: 1.12;
   margin: 0 0 12px;
   letter-spacing: -.02em;
 }
 h2{
   margin: 0 0 12px;
-  font-size: clamp(20px, 3vw, 32px);
+  font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem);
   line-height: 1.25;
   letter-spacing: -.02em;
 }
 h3{
   margin: 0 0 10px;
-  font-size: 18px;
+  font-size: clamp(1.1rem, 1.02rem + .6vw, 1.25rem);
   letter-spacing: -.01em;
 }
 p{
   margin: 12px 0 0;
   line-height: 1.65;
   color: var(--muted);
+  font-size: clamp(1rem, .95rem + .2vw, 1.08rem);
 }
 strong{ color: var(--text); }
 .muted{ color: var(--muted); }
+
+/* auxiliar: pequeno mas legível */
+.muted--fine{
+  font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
+}
 
 /* Texto com gradiente */
 .accent{
@@ -129,7 +153,6 @@ strong{ color: var(--text); }
 .brandline__logo{
   height: 22px;
   width: auto;
-  display: block;
   border-radius: 999px;
   flex: 0 0 auto;
 }
@@ -137,7 +160,7 @@ strong{ color: var(--text); }
 .brandline__name{
   font-weight: 900;
   letter-spacing: -.02em;
-  font-size: 14px;
+  font-size: clamp(.95rem, .88rem + .3vw, 1.05rem);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -153,6 +176,7 @@ strong{ color: var(--text); }
   border: 1px solid rgba(6,182,212,.22);
   font-weight: 900;
   color: #0b3b3f;
+  font-size: clamp(.9rem, .84rem + .25vw, .98rem);
 }
 
 .topseal__mini{
@@ -160,8 +184,8 @@ strong{ color: var(--text); }
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 14px;
   color: var(--muted);
+  font-size: clamp(.95rem, .88rem + .25vw, 1rem);
 }
 
 @media (max-width: 520px){
@@ -171,32 +195,21 @@ strong{ color: var(--text); }
     gap: 10px;
     align-items: start;
   }
-
   .brandline{
     flex-wrap: wrap;
     row-gap: 8px;
   }
-
   .brandline__logo{ height: 30px; }
-  .brandline__name{
-    font-size: 16px;
-    line-height: 1.15;
-    max-width: 100%;
-  }
-
   .topseal__badge{
     width: 100%;
     justify-content: center;
     border-radius: 14px;
-    font-size: 12px;
-    padding: 7px 10px;
+    padding: 10px 12px;
     line-height: 1.1;
   }
 
-  .topseal__mini{
-    font-size: 12px;
-    opacity: .92;
-  }
+  /* leve boost no mobile */
+  html{ font-size: 17px; }
 }
 
 /* =========================
@@ -206,13 +219,13 @@ strong{ color: var(--text); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-radius: 999px;
   background: rgba(34,197,94,.10);
   border: 1px solid rgba(34,197,94,.22);
   color: #0f5132;
   font-weight: 800;
-  font-size: 13px;
+  font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
 }
 
 /* =========================
@@ -230,13 +243,6 @@ strong{ color: var(--text); }
   border: 1px solid rgba(15,23,42,.08);
   background: rgba(255,255,255,.35);
 }
-.hero__media img{
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-
 .hero .chip{ margin-bottom: 12px; }
 
 .hero p{
@@ -248,10 +254,10 @@ strong{ color: var(--text); }
 .hero__high{
   display: inline-block;
   margin: 14px auto 0;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 999px;
   font-weight: 900;
-  font-size: 13px;
+  font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
   line-height: 1.2;
   color: var(--high-text);
   background: linear-gradient(
@@ -268,7 +274,6 @@ strong{ color: var(--text); }
    ========================= */
 .split{ padding: 54px 0; }
 
-/* alternada bem suave (LP sólida) */
 .split--alt{
   background: rgba(15,23,42,.02);
   border-top: 1px solid var(--stroke);
@@ -288,19 +293,18 @@ strong{ color: var(--text); }
   }
 }
 
-/* “Cards” discretos: existem, mas não destacam */
+/* “Cards” discretos */
 .split__text,
 .split__media{
   background: var(--panel);
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
-  box-shadow: none; /* LP mais sólida */
+  box-shadow: none;
 }
 
-/* Conteúdo */
 .split__text{
   padding: 26px;
-  text-align: center; /* CTA central */
+  text-align: center;
 }
 .split__text h2{ margin-top: 8px; }
 
@@ -309,30 +313,53 @@ strong{ color: var(--text); }
   color: var(--muted);
   line-height: 1.65;
 }
+
+/* =========================
+   CARROSSEL (FIX DO SCROLL)
+   ========================= */
 .carousel{
   display: flex;
   gap: 12px;
+
   overflow-x: auto;
+  overflow-y: hidden;
+
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+
   border-radius: calc(var(--radius) - 8px);
+
+  /* FIX: impede "puxar a página" durante swipe */
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x;
+
+  /* FIX: evita seleção/arrasto */
+  user-select: none;
 }
 .carousel::-webkit-scrollbar{ display: none; }
 
 .carousel__item{
   flex: 0 0 100%;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   margin: 0;
 }
 
 .carousel__item img{
   width: 100%;
   height: auto;
-  display: block;
   border-radius: calc(var(--radius) - 8px);
+  pointer-events: none; /* FIX: swipe fica no container */
 }
 
+.caption{
+  margin: 10px 6px 0;
+  font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
+  color: var(--muted);
+}
 
 /* checks */
 .check{
@@ -341,8 +368,8 @@ strong{ color: var(--text); }
   margin: 16px auto 20px;
   display: grid;
   gap: 10px;
-  text-align: left;        /* leitura melhor */
-  max-width: 560px;        /* mantém “premium” */
+  text-align: left;
+  max-width: 560px;
 }
 .check li{
   display: flex;
@@ -361,20 +388,13 @@ strong{ color: var(--text); }
   overflow: hidden;
 }
 .split__media img{
-  width: 100%;
-  height: auto;
-  display: block;
   border-radius: calc(var(--radius) - 8px);
 }
-.caption{
-  margin: 10px 6px 0;
-  font-size: 13px;
-  color: var(--muted);
-}
 
-/* mini card dentro da media */
+/* mini card */
 .split__media--card{ padding: 0; }
 .miniCard{ padding: 22px; text-align: left; }
+
 .miniInfo{
   margin-top: 10px;
   display: flex;
@@ -411,8 +431,11 @@ strong{ color: var(--text); }
   border: 1px solid var(--stroke);
   text-align: left;
 }
-.statLite strong{ display: block; font-size: 18px; }
-.statLite span{ color: var(--muted); font-size: 13px; }
+.statLite strong{ display: block; font-size: clamp(1.1rem, 1rem + .4vw, 1.25rem); }
+.statLite span{
+  color: var(--muted);
+  font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
+}
 
 @media (max-width: 760px){
   .statsLite{ grid-template-columns: 1fr; }
@@ -432,7 +455,6 @@ strong{ color: var(--text); }
 
 /* =========================
    8) BOTÕES
-   - centralizados e mobile 100%
    ========================= */
 .btn{
   position: relative;
@@ -459,9 +481,11 @@ strong{ color: var(--text); }
 
   transition: transform .15s ease, filter .15s ease;
   will-change: transform, filter;
+
+  font-size: 1rem;
+  min-height: 44px;
 }
 
-/* brilho suave */
 .btn::before{
   content:"";
   position: absolute;
@@ -490,7 +514,6 @@ strong{ color: var(--text); }
   outline-offset: 3px;
 }
 
-/* variações */
 .btn--wa{
   background: linear-gradient(90deg, var(--c-green1), var(--c-green2), var(--c-cyan));
 }
@@ -505,26 +528,23 @@ strong{ color: var(--text); }
   100% { transform: translateX(70%); opacity: 0; }
 }
 
-/* Botões centralizados dentro dos blocos */
 .hero .btn,
 .split__text .btn,
 .cta .btn{
   margin: 18px auto 0;
 }
-
-/* Espaço quando houver 2 botões seguidos */
 .hero .btn + .btn,
 .split__text .btn + .btn,
 .cta .btn + .btn{
   margin-top: 12px;
 }
 
-/* Mobile: botão ocupa largura (fica “profissional”) */
 @media (max-width: 520px){
   .hero{ padding: 44px 0 24px; }
   .split{ padding: 44px 0; }
 
   .split__text{ padding: 20px; }
+
   .btn{
     width: 100%;
     max-width: 420px;
@@ -544,7 +564,7 @@ strong{ color: var(--text); }
 }
 
 /* =========================
-   9) WHATSAPP FLUTUANTE (SÓ ÍCONE + PULSANTE)
+   9) WHATSAPP FLUTUANTE
    ========================= */
 .wa-float{
   position: fixed;
@@ -594,7 +614,7 @@ strong{ color: var(--text); }
 .footer{
   background: rgba(255,255,255,.65);
   border-top: 1px solid var(--stroke);
-  padding: 18px 0 90px; /* espaço pro botão flutuante */
+  padding: 18px 0 90px;
 }
 
 .footer__inner{
@@ -630,6 +650,5 @@ strong{ color: var(--text); }
   transform: translateY(-1px);
 }
 
-/* Ícones com cores oficiais */
 .social__btn--ig i{ color:#E4405F; }
 .social__btn--fb i{ color:#1877F2; }
