@@ -1,35 +1,46 @@
 /* ==========================================================
-   MF Beauty Accessories — styles.css (CLEAN / SEM DUPLICAÇÃO)
-   FIX: fontes no mobile + carrossel sem puxar scroll vertical
+   MF Beauty Accessories — styles.css (PRO / CONSOLIDADO)
+   - Layout premium, consistente e leve
+   - Grid 3 colunas (Dobra 3)
+   - Carrossel estável + mobile friendly
+   - Botões com hierarquia (hot/wa/ghost)
    ========================================================== */
 
 /* =========================
    1) VARIÁVEIS DO TEMA
    ========================= */
 :root{
-  --bg: #f6fbffae;
+  --bg: #f6fbff;
   --text: #0f172a;
-  --muted: #5b6b82;
+  --muted: rgba(60, 78, 110, .92);
 
   --radius: 18px;
 
-  /* “Card” discreto (quase igual ao fundo) */
-  --panel: rgba(255,255,255,.35);
-  --stroke: rgba(15,23,42,.08);
-  --shadow-soft: 0 10px 28px rgba(2, 8, 23, .06);
+  /* Cards */
+  --panel: rgba(255,255,255,.80);
+  --panel-soft: rgba(255,255,255,.62);
+  --stroke: rgba(15,23,42,.10);
+
+  --shadow-card: 0 12px 28px rgba(2, 8, 23, .06);
+  --shadow-hover: 0 18px 45px rgba(2, 8, 23, .10);
 
   /* Paleta */
   --c-cyan:   #06b6d4;
   --c-blue:   #3b82f6;
-
   --c-green1: #16a34a;
   --c-green2: #22c55e;
-
   --c-hot1:   #fb7185;
   --c-hot2:   #f97316;
   --c-hot3:   #facc15;
 
   --high-text: #06324b;
+  --maxText: 64ch;
+
+  /* Spacing */
+  --s1: clamp(10px, 1.2vw, 14px);
+  --s2: clamp(14px, 1.6vw, 18px);
+  --s3: clamp(18px, 2.0vw, 24px);
+  --s4: clamp(26px, 2.6vw, 34px);
 }
 
 /* =========================
@@ -38,7 +49,6 @@
 *{ box-sizing: border-box; }
 html, body{ height: 100%; }
 
-/* FIX: evita encolher fonte e evita scroll lateral */
 html{
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -51,6 +61,7 @@ body{
   font-family: Inter, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 
@@ -59,7 +70,6 @@ body{
   overflow-x: hidden;
 }
 
-/* mídia nunca estoura */
 img, video, iframe{
   max-width: 100%;
   height: auto;
@@ -73,15 +83,15 @@ img, video, iframe{
 
 /* Tipografia */
 h1{
-  font-size: clamp(1.8rem, 1.25rem + 2.6vw, 2.75rem);
-  line-height: 1.12;
+  font-size: clamp(1.9rem, 1.25rem + 2.6vw, 2.85rem);
+  line-height: 1.08;
   margin: 0 0 12px;
   letter-spacing: -.02em;
 }
 h2{
   margin: 0 0 12px;
   font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem);
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -.02em;
 }
 h3{
@@ -91,14 +101,12 @@ h3{
 }
 p{
   margin: 12px 0 0;
-  line-height: 1.65;
   color: var(--muted);
   font-size: clamp(1rem, .95rem + .2vw, 1.08rem);
 }
 strong{ color: var(--text); }
 .muted{ color: var(--muted); }
 
-/* auxiliar: pequeno mas legível */
 .muted--fine{
   font-size: clamp(.95rem, .88rem + .3vw, 1.02rem);
 }
@@ -122,6 +130,12 @@ strong{ color: var(--text); }
   border:0;
 }
 
+/* Utilitários (tira inline styles do HTML) */
+.mt-10{ margin-top: 10px !important; }
+.mt-12{ margin-top: 12px !important; }
+.mt-16{ margin-top: 16px !important; }
+.mt-18{ margin-top: 18px !important; }
+
 /* =========================
    3) TOPO (SELO + LOGO)
    ========================= */
@@ -129,9 +143,9 @@ strong{ color: var(--text); }
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(246,251,255,.85);
+  background: rgba(246,251,255,.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--stroke);
+  border-bottom: 1px solid rgba(15,23,42,.10);
 }
 
 .topseal__inner{
@@ -195,10 +209,7 @@ strong{ color: var(--text); }
     gap: 10px;
     align-items: start;
   }
-  .brandline{
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
+  .brandline{ flex-wrap: wrap; row-gap: 8px; }
   .brandline__logo{ height: 30px; }
   .topseal__badge{
     width: 100%;
@@ -207,9 +218,6 @@ strong{ color: var(--text); }
     padding: 10px 12px;
     line-height: 1.1;
   }
-
-  /* leve boost no mobile */
-  html{ font-size: 17px; }
 }
 
 /* =========================
@@ -232,25 +240,27 @@ strong{ color: var(--text); }
    5) HERO
    ========================= */
 .hero{
-  padding: 54px 0 28px;
+  padding: var(--s4) 0 28px;
   text-align: center;
 }
+
+.hero .chip{ margin-bottom: 12px; }
+
+.hero p{
+  max-width: var(--maxText);
+  margin: 14px auto 0;
+}
+
 .hero__media{
   margin: 18px auto 8px;
   max-width: 520px;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(15,23,42,.08);
-  background: rgba(255,255,255,.35);
-}
-.hero .chip{ margin-bottom: 12px; }
-
-.hero p{
-  max-width: 680px;
-  margin: 14px auto 0;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 18px 40px rgba(2, 8, 23, .10);
 }
 
-/* Destaque do Hero */
 .hero__high{
   display: inline-block;
   margin: 14px auto 0;
@@ -272,7 +282,7 @@ strong{ color: var(--text); }
 /* =========================
    6) DOBRAS “SPLIT”
    ========================= */
-.split{ padding: 54px 0; }
+.split{ padding: var(--s4) 0; }
 
 .split--alt{
   background: rgba(15,23,42,.02);
@@ -282,10 +292,11 @@ strong{ color: var(--text); }
 
 .split__grid{
   display: grid;
-  gap: 18px;
+  gap: var(--s2);
   align-items: center;
 }
 
+/* padrão desktop (2 colunas) */
 @media (min-width: 900px){
   .split__grid{
     grid-template-columns: 1.1fr .9fr;
@@ -293,29 +304,57 @@ strong{ color: var(--text); }
   }
 }
 
-/* “Cards” discretos */
+/* Dobra 3 (3 colunas no desktop) */
+@media (min-width: 900px){
+  .split__grid--3{
+    grid-template-columns: 1.05fr .75fr .75fr;
+    align-items: start;
+  }
+}
+
+/* Cards */
 .split__text,
 .split__media{
   background: var(--panel);
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
+  transform: translateZ(0); /* evita blur/“jump” */
+}
+
+/* hover premium suave (sem mexer no layout) */
+@media (hover:hover){
+  .split__text:hover,
+  .split__media:hover{
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px) translateZ(0);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
 }
 
 .split__text{
   padding: 26px;
   text-align: center;
 }
+
 .split__text h2{ margin-top: 8px; }
 
 .lead{
   margin: 12px 0 0;
   color: var(--muted);
   line-height: 1.65;
+  font-size: clamp(1.02rem, .98rem + .25vw, 1.12rem);
+}
+
+/* Desktop editorial: texto à esquerda */
+@media (min-width: 760px){
+  .split__text{ text-align: left; }
+  .split__text .check,
+  .split__text .steps{ margin-left: 0; margin-right: 0; }
 }
 
 /* =========================
-   CARROSSEL (FIX DO SCROLL)
+   CARROSSEL (ESTÁVEL)
    ========================= */
 .carousel{
   display: flex;
@@ -331,13 +370,12 @@ strong{ color: var(--text); }
 
   border-radius: calc(var(--radius) - 8px);
 
-  /* FIX: impede "puxar a página" durante swipe */
   overscroll-behavior-x: contain;
-  overscroll-behavior-y: auto;
+  overscroll-behavior-y: none;
   touch-action: pan-x;
 
-  /* FIX: evita seleção/arrasto */
   user-select: none;
+  scrollbar-gutter: stable both-edges;
 }
 .carousel::-webkit-scrollbar{ display: none; }
 
@@ -352,7 +390,13 @@ strong{ color: var(--text); }
   width: 100%;
   height: auto;
   border-radius: calc(var(--radius) - 8px);
-  pointer-events: none; /* FIX: swipe fica no container */
+  pointer-events: none;
+}
+
+/* Se for foto retrato (prova social), trava altura e corta bonito */
+.split--alt .carousel__item img{
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
 }
 
 .caption{
@@ -386,13 +430,17 @@ strong{ color: var(--text); }
 .split__media{
   padding: 12px;
   overflow: hidden;
+  background: var(--panel-soft);
 }
 .split__media img{
   border-radius: calc(var(--radius) - 8px);
 }
 
 /* mini card */
-.split__media--card{ padding: 0; }
+.split__media--card{
+  padding: 0;
+  background: rgba(255,255,255,.88);
+}
 .miniCard{ padding: 22px; text-align: left; }
 
 .miniInfo{
@@ -402,7 +450,7 @@ strong{ color: var(--text); }
   gap: 10px;
   padding: 12px;
   border-radius: 14px;
-  background: rgba(15,23,42,.03);
+  background: rgba(255,255,255,.70);
   border: 1px solid var(--stroke);
 }
 .miniInfo i{ color: var(--c-cyan); }
@@ -427,7 +475,7 @@ strong{ color: var(--text); }
 .statLite{
   padding: 14px;
   border-radius: 16px;
-  background: rgba(15,23,42,.03);
+  background: rgba(255,255,255,.60);
   border: 1px solid var(--stroke);
   text-align: left;
 }
@@ -445,16 +493,16 @@ strong{ color: var(--text); }
    7) CTA FINAL
    ========================= */
 .cta{
-  padding: 54px 0 70px;
+  padding: var(--s4) 0 70px;
   text-align: center;
 }
 .cta p{
-  max-width: 680px;
+  max-width: var(--maxText);
   margin: 10px auto 0;
 }
 
 /* =========================
-   8) BOTÕES
+   8) BOTÕES (HIERARQUIA)
    ========================= */
 .btn{
   position: relative;
@@ -469,12 +517,12 @@ strong{ color: var(--text); }
   padding: 16px 22px;
   border-radius: 999px;
 
-  color: #fff;
   font-weight: 900;
   text-decoration: none;
 
+  color: #fff;
   background: linear-gradient(90deg, var(--c-cyan), var(--c-blue));
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 14px 30px rgba(2, 8, 23, .12);
 
   cursor: pointer;
   border: 0;
@@ -484,8 +532,10 @@ strong{ color: var(--text); }
 
   font-size: 1rem;
   min-height: 44px;
+  letter-spacing: -.01em;
 }
 
+/* brilho discreto */
 .btn::before{
   content:"";
   position: absolute;
@@ -496,13 +546,16 @@ strong{ color: var(--text); }
     rgba(255,255,255,.55) 50%,
     transparent 65%
   );
-  animation: btnShine 2.6s ease-in-out infinite;
+  animation: btnShine 4.8s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
   mix-blend-mode: screen;
-  opacity: .7;
+  opacity: .22;
 }
 .btn *{ position: relative; z-index: 1; }
+
+/* brilho só nos botões de ação */
+.btn:not(.btn--hot):not(.btn--wa)::before{ display:none; }
 
 .btn:hover{
   transform: translateY(-3px) scale(1.03);
@@ -521,6 +574,15 @@ strong{ color: var(--text); }
   background: linear-gradient(90deg, var(--c-hot1), var(--c-hot2), var(--c-hot3));
 }
 
+/* Botão secundário (pra não roubar clique do WhatsApp) */
+.btn--ghost{
+  background: rgba(15,23,42,.06);
+  color: var(--text);
+  border: 1px solid var(--stroke);
+  box-shadow: none;
+}
+.btn--ghost:hover{ filter: brightness(1.02); }
+
 @keyframes btnShine{
   0%   { transform: translateX(-55%); opacity: 0; }
   20%  { opacity: 1; }
@@ -533,6 +595,7 @@ strong{ color: var(--text); }
 .cta .btn{
   margin: 18px auto 0;
 }
+
 .hero .btn + .btn,
 .split__text .btn + .btn,
 .cta .btn + .btn{
@@ -542,7 +605,6 @@ strong{ color: var(--text); }
 @media (max-width: 520px){
   .hero{ padding: 44px 0 24px; }
   .split{ padding: 44px 0; }
-
   .split__text{ padding: 20px; }
 
   .btn{
@@ -608,6 +670,10 @@ strong{ color: var(--text); }
   100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
+@media (prefers-reduced-motion: reduce){
+  .wa-float{ animation: none; }
+}
+
 /* =========================
    10) FOOTER
    ========================= */
@@ -652,3 +718,50 @@ strong{ color: var(--text); }
 
 .social__btn--ig i{ color:#E4405F; }
 .social__btn--fb i{ color:#1877F2; }
+
+/* =========================
+   FAQ (Premium, clean)
+   ========================= */
+.faq{
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.faq__item{
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.72);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.faq__item summary{
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq__item summary::-webkit-details-marker{ display:none; }
+
+.faq__item summary::after{
+  content: "+";
+  font-weight: 900;
+  font-size: 18px;
+  color: rgba(15,23,42,.55);
+  transition: transform .15s ease;
+}
+
+.faq__item[open] summary::after{
+  content: "–";
+  transform: translateY(-1px);
+}
+
+.faq__item p{
+  margin: 10px 0 0;
+  color: var(--muted);
+}
